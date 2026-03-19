@@ -1,6 +1,6 @@
 # DSPy Dutch Resume Entity Extraction
 
-Extract structured professional entities from Dutch resumes using [DSPy](https://dspy.ai/) and OpenAI. Supports PDF and image input.
+Extract structured professional entities from Dutch resumes using [DSPy](https://dspy.ai/) and [GreenPT](https://greenpt.ai/). Supports PDF, Office documents, and images.
 
 Extracts: **work experience**, **education**, **courses**, **skills**, **traits**, and **hobbies**.
 Does *not* extract personal info (name, address, phone, email, date of birth).
@@ -9,9 +9,32 @@ Does *not* extract personal info (name, address, phone, email, date of birth).
 
 ```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=sk-...
+cp .env.example .env
+# Edit .env with your GreenPT API key
 python extract.py resume.pdf
 ```
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill in your credentials:
+
+```env
+OPENAI_API_KEY=sk-...              # GreenPT API key
+OPENAI_BASE_URL=https://api.greenpt.ai/v1
+DSPY_MODEL=openai/llama-3.3-70b-instruct  # LLM for entity extraction
+VISION_MODEL=gemma-3-27b-it               # Fallback vision model for images
+```
+
+The `DSPY_MODEL` and `VISION_MODEL` can be any model available on GreenPT. Use `VISION_MODEL` only as a fallback -- images are primarily processed via the [GreenPT Documents API](https://docs.greenpt.ai/api/documents) with tesseract OCR.
+
+## Supported File Formats
+
+| Category | Extensions |
+|---|---|
+| Documents | `.pdf`, `.docx`, `.pptx`, `.xlsx`, `.csv`, `.html` |
+| Images | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.tiff` |
+
+Documents are processed by the GreenPT Documents API. Images use tesseract OCR via the same API, with a vision model fallback if the API fails.
 
 ## Usage
 
@@ -21,7 +44,10 @@ python extract.py resume.pdf
 # From a PDF
 python extract.py path/to/resume.pdf
 
-# From an image (uses GPT-4o vision to read the resume first)
+# From a Word document
+python extract.py path/to/resume.docx
+
+# From an image (uses GreenPT Documents API with tesseract OCR)
 python extract.py path/to/resume.png
 ```
 
@@ -196,9 +222,11 @@ Review extraction errors, add/fix labeled examples, re-run `python optimize.py`.
 |---|---|
 | `extract.py` | Main extraction pipeline and CLI entrypoint |
 | `models.py` | Pydantic models for all entity types |
-| `reader.py` | PDF and image reading utilities |
+| `reader.py` | Document/image reading via GreenPT Documents API |
 | `evaluate.py` | Metric functions and evaluation runner |
 | `optimize.py` | DSPy prompt optimizer |
 | `examples/` | Labeled training data (JSON files) |
 | `optimized_extractor.json` | Auto-generated optimized prompt (after running optimize.py) |
 | `requirements.txt` | Python dependencies |
+| `.env` | Local configuration (not committed) |
+| `.env.example` | Template for `.env` |
