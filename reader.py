@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -23,10 +24,27 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", "
 
 DOCUMENTS_API_URL = "https://api.greenpt.ai/v1/tools/documents/convert/file"
 
+_IMAGE_TAG_RE = re.compile(r"!\[Image\]\(data:image/[^)]+\)\s*", re.IGNORECASE)
+_BLANK_LINES_RE = re.compile(r"\n{3,}")
+
+
+def _strip_embedded_images(text: str) -> str:
+    """Remove markdown image tags with embedded base64 data and collapse blank lines."""
+    text = _IMAGE_TAG_RE.sub("", text)
+    text = _BLANK_LINES_RE.sub("\n\n", text)
+    return text
+
 
 def _read_via_documents_api(path: Path, api_key: str) -> str:
     """Extract text using the GreenPT Documents API (OCR-capable)."""
     logger.info("Sending %s to GreenPT Documents API", path.name)
+
+    form_data: dict[str, str] = {"to_formats": "text"}
+
+    if path.suffix.lower() in IMAGE_EXTENSIONS:
+        form_data["do_ocr"] = "true"
+        form_data["ocr_engine"] = "tesseract"
+        form_data["include_images"] = "false"
 
     with httpx.Client(timeout=120) as client:
         with open(path, "rb") as f:
@@ -34,13 +52,13 @@ def _read_via_documents_api(path: Path, api_key: str) -> str:
                 DOCUMENTS_API_URL,
                 headers={"Authorization": f"Bearer {api_key}"},
                 files={"files": (path.name, f)},
-                data={"to_formats": "text", "do_ocr": "true"},
+                data=form_data,
             )
 
     response.raise_for_status()
     data = response.json()
 
-    if data.get("status") != "completed":
+    if data.get("status") not in ("completed", "success"):
         errors = data.get("errors", [])
         msg = errors[0]["error_message"] if errors else "unknown error"
         raise RuntimeError(f"Documents API failed: {msg}")
@@ -48,6 +66,11 @@ def _read_via_documents_api(path: Path, api_key: str) -> str:
     text = data.get("document", {}).get("text_content", "")
     if not text or not text.strip():
         raise ValueError(f"Documents API returned no text for: {path}")
+
+    text = _strip_embedded_images(text)
+
+    if not text.strip():
+        raise ValueError(f"Documents API returned only images, no text for: {path}")
 
     logger.info("Extracted %d characters via Documents API", len(text))
     return text.strip()
