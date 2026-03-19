@@ -1,0 +1,4 @@
+dspy
+openai
+httpx
+python-dotenv

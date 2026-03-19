@@ -1,0 +1,61 @@
+{
+  "resume_text": "Martine Huizen\n\nPersonalia\nMartine Huizen\nmartinehuizen@example.com\n0612345678\nDorpsstraat 1\n3451BH Vleuten\n17 augustus 1998\nmartinehuizen.nl\n\nEigenschappen\n- Proactieve houding\n- Flexibel\n- Doorzettingsvermogen\n\nHobby's en interesses\n- Salsa dansen\n- Vrijwilligerswerk met ouderen\n\nProfiel\nIk ben een enthousiaste personal trainer en houd ervan om samen met de klant te kijken naar het hoogst haalbare. Mijn positiviteit en mijn doorzettersmentaliteit breng ik graag over op anderen. Ongeacht de leeftijd kan ik me goed verplaatsen in de klant en samen werken we aan de gestelde doelen.\n\nOpleidingen\nFitnesstrainer B (behaald) - Sport & People, Rotterdam - mrt 2017 - aug 2017\nFitnesstrainer A (behaald) - Sport & People, Rotterdam - sep 2016 - feb 2017\n\nCursussen\nMasterclass Intermittent fasting (behaald) - 2018\nBootcamp Pro (behaald) - 2019\n\nWerkervaring\nAllround personal trainer - PowerFit, Utrecht - sep 2017 - heden\nAls personal trainer help ik leden hun doel te bereiken op een veilige en doordachte manier. Ik maak elk trainingsplan op maat volgens verschillende methodieken waaronder HITT en Les Mills. Ik maak veel gebruik van combinaties van duurtraining, fitnessoefeningen en krachttraining. Daarnaast geef ik groepslessen bootcamp, spinning en kickfit.\n\nMijn taken zijn:\n- Instrueren en motiveren van leden\n- Up-to-date houden van trainingsprogramma's\n- Coachen van leden om doelen te behalen\n- Geven van personal training en groepslessen\n- Cliëntgesprekken voeren over hun wensen\n- Haalbare doelen vaststellen\n- Rapportages maken\n\nVaardigheden\n...",
+  "entities": {
+    "education": [
+      {
+        "degree": "Fitnesstrainer B",
+        "institution": "Sport & People, Rotterdam",
+        "start_date": "mrt 2017",
+        "end_date": "aug 2017",
+        "completed": true
+      },
+      {
+        "degree": "Fitnesstrainer A",
+        "institution": "Sport & People, Rotterdam",
+        "start_date": "sep 2016",
+        "end_date": "feb 2017",
+        "completed": true
+      }
+    ],
+    "courses": [
+      {
+        "name": "Masterclass Intermittent fasting",
+        "year": "2018",
+        "completed": true
+      },
+      {
+        "name": "Bootcamp Pro",
+        "year": "2019",
+        "completed": true
+      }
+    ],
+    "work_experience": [
+      {
+        "title": "Allround personal trainer",
+        "company": "PowerFit, Utrecht",
+        "start_date": "sep 2017",
+        "end_date": "heden",
+        "description": "Als personal trainer help ik leden hun doel te bereiken op een veilige en doordachte manier. Ik maak elk trainingsplan op maat volgens verschillende methodieken waaronder HITT en Les Mills. Ik maak veel gebruik van combinaties van duurtraining, fitnessoefeningen en krachttraining. Daarnaast geef ik groepslessen bootcamp, spinning en kickfit.",
+        "responsibilities": [
+          "Instrueren en motiveren van leden",
+          "Up-to-date houden van trainingsprogramma's",
+          "Coachen van leden om doelen te behalen",
+          "Geven van personal training en groepslessen",
+          "Cliëntgesprekken voeren over hun wensen",
+          "Haalbare doelen vaststellen",
+          "Rapportages maken"
+        ]
+      }
+    ],
+    "skills": [],
+    "traits": [
+      "Proactieve houding",
+      "Flexibel",
+      "Doorzettingsvermogen"
+    ],
+    "hobbies": [
+      "Salsa dansen",
+      "Vrijwilligerswerk met ouderen"
+    ]
+  }
+}

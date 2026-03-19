@@ -1,0 +1,4 @@
+.env
+optimized_extractor.json
+__pycache__/
+*.pyc
